@@ -1,13 +1,288 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 
 <head>
-  <title>My Portfolio</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vyshnavi Kuchana — Portfolio</title>
+  <style>
+    :root {
+      --accent: #0b3b5c;
+      --muted: #6b7280;
+      --card: #f7f9fb;
+      --glass: rgba(255, 255, 255, 0.6);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #f3f6f9 0%, #ffffff 100%);
+      color: #0f1724;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 40px auto;
+      padding: 36px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 6px 30px rgba(8, 25, 40, 0.06);
+    }
+
+    header {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex: 0 0 110px;
+      box-shadow: 0 6px 18px rgba(11, 59, 92, 0.12);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 0 0 6px 0;
+      color: var(--accent)
+    }
+
+    p.lead {
+      margin: 0;
+      color: var(--muted)
+    }
+
+    nav {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(11, 59, 92, 0.08)
+    }
+
+    section {
+      margin-top: 28px
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 18px
+    }
+
+    .about {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      background: linear-gradient(180deg, var(--card), #fff);
+      padding: 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(11, 59, 92, 0.04);
+    }
+
+    .about .info {
+      flex: 1
+    }
+
+    .meta {
+      color: var(--muted);
+      margin-top: 8px
+    }
+
+    .interests {
+      margin-top: 10px
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin: 4px 6px 0 0;
+      font-size: 13px;
+      background: #eef4fb;
+      color: var(--accent)
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid rgba(11, 59, 92, 0.05);
+      box-shadow: 0 6px 18px rgba(11, 59, 92, 0.04)
+    }
+
+    .card h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px
+    }
+
+    .card p {
+      margin: 0 0 12px 0;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .tag {
+      font-size: 12px;
+      background: #f0f6ff;
+      padding: 6px 8px;
+      border-radius: 8px
+    }
+
+    footer {
+      margin-top: 28px;
+      border-top: 1px solid rgba(11, 59, 92, 0.04);
+      padding-top: 16px;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    @media (max-width:560px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .about {
+        flex-direction: column
+      }
+
+      .avatar {
+        width: 90px;
+        height: 90px
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <h1>Hello! I'm a budding software engineer.</h1>
-  <p>This is my first web page using Git.</p>
+  <div class="page">
+    <header>
+      <div class="avatar"><img src="Vyshnavi.jpg" alt="Profile photo"></div>
+      <div>
+        <h1>K. Vyshnavi</h1>
+        <p class="lead">B.Tech in Computer Science • Aspiring AIML Engineer • Python, Java, SQL</p>
+        <div class="meta">Warangal, India • vyshnavi@example.com • +91‑XXXXXXXXXX</div>
+        <nav>
+          <a class="btn btn-primary" href="#projects">Projects</a>
+          <a class="btn btn-ghost" href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="section-title">
+        <h2>About Me</h2>
+      </div>
+      <div class="about">
+        <div class="info">
+          <p>Hello — I'm Vyshnavi. I graduated with a bachelor's in Computer Science from SR University. I enjoy
+            building ML models, full-stack web features, and small automation tools that save time. I'm currently
+            working on medical-image diagnosis projects using CNNs and a vulnerability scanner for Windows systems.</p>
+          <div class="meta">Education: B.Tech — Computer Science Engineering, SR University</div>
+          <div class="interests">
+            <span class="chip">Machine Learning</span>
+            <span class="chip">Python</span>
+            <span class="chip">Web Development</span>
+            <span class="chip">Data Science</span>
+          </div>
+        </div>
+        <div style="min-width:160px; text-align:center">
+          <div style="font-weight:600; color:var(--accent); margin-bottom:6px">Quick facts</div>
+          <div class="meta">Loves reading fiction • Teaching experience • Skincare enthusiast</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-title">
+        <h2>Selected Projects</h2>
+      </div>
+      <div class="projects-grid">
+        <article class="card">
+          <h3>1. Medical Image Diagnosis (CNN)</h3>
+          <p>A convolutional neural network for classifying medical images with accuracy improvements using data
+            augmentation and transfer learning.</p>
+          <div class="tags"><span class="tag">python</span><span class="tag">tensorflow</span><span
+              class="tag">cnn</span></div>
+        </article>
+
+        <article class="card">
+          <h3>2. Agent‑less Windows Vulnerability Scanner</h3>
+          <p>Scans a Windows host for system and network vulnerabilities without installing an agent; generates
+            consolidated PDF/HTML reports.</p>
+          <div class="tags"><span class="tag">python</span><span class="tag">psutil</span><span
+              class="tag">security</span></div>
+        </article>
+
+        <article class="card">
+          <h3>3. Travel Diary — India Guide</h3>
+          <p>A UI prototype guiding users through destinations, hotels, food, and local transport—built to help
+            travellers plan trips across India.</p>
+          <div class="tags"><span class="tag">html</span><span class="tag">css</span><span class="tag">ux</span></div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div>Made with ❤️ • K. Vyshnavi</div>
+      <div>GitHub: <a href="#">github.com/yourusername</a></div>
+    </footer>
+  </div>
 </body>
 
 </html>
